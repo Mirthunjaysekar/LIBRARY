@@ -1,0 +1,4 @@
+screenshorts/
+*.log
+*.tmp
+__pycache__/
