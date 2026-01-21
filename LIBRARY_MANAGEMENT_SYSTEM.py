@@ -11,38 +11,38 @@ while True:
     choice = input("Enter choice: ")
 
     if choice == "1":
-        book = input("Enter book name: ")
+        book = input("Enter book name: ").lower()
         if book in books:
             print("Book already exists")
         else:
             books.append(book)
-            print("Book added")
+            print("Book added successfully")
 
     elif choice == "2":
         if not books:
             print("No books available")
         else:
             print("Total books:", len(books))
-            for i in range(len(books)):
-                print(i + 1, books[i])
+            for i, book in enumerate(sorted(books), start=1):
+                print(i, book.title())
 
     elif choice == "3":
-        book = input("Enter book name to remove: ")
+        book = input("Enter book name to remove: ").lower()
         if book in books:
             books.remove(book)
-            print("Book removed")
+            print("Book removed successfully")
         else:
             print("Book not found")
 
     elif choice == "4":
-        book = input("Enter book name to search: ")
+        book = input("Enter book name to search: ").lower()
         if book in books:
             print("Book is available")
         else:
             print("Book not available")
 
     elif choice == "5":
-        print("Exiting...")
+        print("Exiting Library System...")
         break
 
     else:
